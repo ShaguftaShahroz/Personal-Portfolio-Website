@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — warm, editorial theme.
+   --------------------------------------------------------------------------- */
+:root {
+  --bg: #faf9f7;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #f3f0ea;
+  --text: #1f1b16;
+  --text-muted: #6b6157;
+  --text-subtle: #938a7e;
+  --border: #e7e1d6;
+  --accent: #e0533d;
+  --accent-soft: #f5d9d2;
+  --accent-ink: #b23b28;
+  --ring: rgba(224, 83, 61, 0.35);
+  --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
+  --shadow-md: 0 10px 30px -12px rgba(31, 27, 22, 0.18);
+  --shadow-lg: 0 24px 60px -20px rgba(31, 27, 22, 0.28);
+  --spring: linear(
+    0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%,
+    0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%,
+    1.001
+  );
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* Warm ambient background glow behind the hero. */
+.ambient-glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.ambient-glow::before,
+.ambient-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+}
+.ambient-glow::before {
+  width: 42rem;
+  height: 42rem;
+  top: -14rem;
+  right: -10rem;
+  background: radial-gradient(circle at center, #ffd9b0, transparent 65%);
+}
+.ambient-glow::after {
+  width: 34rem;
+  height: 34rem;
+  top: 4rem;
+  left: -12rem;
+  background: radial-gradient(circle at center, var(--accent-soft), transparent 65%);
+}
+
+/* Animated underline for text links. */
+.link-underline {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  transition: background-size 0.3s var(--spring);
+}
+.link-underline:hover {
+  background-size: 100% 2px;
+}
+
+/* Scroll-triggered reveal. Falls back to visible when JS/observer absent. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s var(--spring);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Springy card hover with a subtle squash-and-stretch. */
+.card-hover {
+  transition: transform 0.4s var(--spring), box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px) scale(1.012);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+/* Blinking status dot for the "current role" badge. */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--accent);
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Gentle floating for decorative accents. */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+  .pulse-dot::after,
+  .ambient-glow::before,
+  .ambient-glow::after {
+    animation: none;
+  }
+}
