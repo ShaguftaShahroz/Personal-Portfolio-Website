@@ -18,12 +18,12 @@ const sourceSans = Source_Sans_3({
 
 const siteUrl = "https://www.shagufta-shahroz.com";
 const description =
-  "Shagufta Shahroz \u2014 SDE2 (Associate) at Goldman Sachs. Backend engineer building resilient, high-performance systems for fintech and global finance.";
+  "The personal corner of Shagufta Shahroz \u2014 backend engineer, traveler, and writer. Engineering work, travel stories, and a journal.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} \u2014 Backend Engineer`,
+    default: `${profile.name} \u2014 Engineer, Traveler, Writer`,
     template: `%s \u2014 ${profile.name}`,
   },
   description,
@@ -42,13 +42,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: `${profile.name} \u2014 Backend Engineer`,
+    title: `${profile.name} \u2014 Engineer, Traveler, Writer`,
     description,
     siteName: profile.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} \u2014 Backend Engineer`,
+    title: `${profile.name} \u2014 Engineer, Traveler, Writer`,
     description,
   },
   robots: { index: true, follow: true },

@@ -10,9 +10,11 @@ export const profile = {
   location: "Bengaluru, India",
   email: "hello@shagufta-shahroz.com",
   resumeUrl: "/resume.pdf",
+  personalTagline: "Backend engineer by day. Traveler, painter, and writer the rest of the time.",
   socials: {
     linkedin: "https://www.linkedin.com/in/shagufta-shahroz-webdesign/",
     github: "https://github.com/ShaguftaShahroz",
+    instagram: "https://www.instagram.com/",
   },
 } as const;
 

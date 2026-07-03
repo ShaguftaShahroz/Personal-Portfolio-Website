@@ -162,6 +162,97 @@ body {
   }
 }
 
+/* Journal article typography (react-markdown output). */
+.prose-journal {
+  color: var(--text-muted);
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+.prose-journal > * + * {
+  margin-top: 1.4em;
+}
+.prose-journal h2 {
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 2em;
+  letter-spacing: -0.01em;
+}
+.prose-journal h3 {
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin-top: 1.6em;
+}
+.prose-journal p {
+  color: var(--text-muted);
+}
+.prose-journal a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-journal strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.prose-journal ul,
+.prose-journal ol {
+  padding-left: 1.4em;
+}
+.prose-journal ul {
+  list-style: disc;
+}
+.prose-journal ol {
+  list-style: decimal;
+}
+.prose-journal li {
+  margin-top: 0.5em;
+}
+.prose-journal li::marker {
+  color: var(--accent);
+}
+.prose-journal blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.1em;
+  font-style: italic;
+  color: var(--text);
+}
+.prose-journal code {
+  background: var(--bg-sunken);
+  border-radius: 6px;
+  padding: 0.15em 0.4em;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.prose-journal pre {
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 14px;
+  padding: 1.1em 1.3em;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.prose-journal pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.prose-journal img {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+.prose-journal hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.4em 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
