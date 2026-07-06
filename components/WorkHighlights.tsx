@@ -14,7 +14,7 @@ export default function WorkHighlights() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           {experiences.map((experience, i) => (
-            <Reveal key={`${experience.company}-${experience.dates}`} delay={(i % 2) * 90}>
+            <Reveal key={`${experience.company}-${experience.dates}`} delay={(i % 2) * 90} className="scroll-in">
               <WorkCard experience={experience} />
             </Reveal>
           ))}

@@ -15,6 +15,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/shagufta-shahroz-webdesign/",
     github: "https://github.com/ShaguftaShahroz",
     instagram: "https://www.instagram.com/___shagufta____/",
+    instagramHandle: "___shagufta____",
   },
 } as const;
 

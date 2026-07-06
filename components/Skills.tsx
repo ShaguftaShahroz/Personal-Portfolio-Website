@@ -36,7 +36,7 @@ export default function Skills() {
                 type="button"
                 onClick={() => setActive(cat)}
                 aria-pressed={isActive}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-all ${
+                className={`btn-spring chip-hover rounded-full border px-4 py-1.5 text-sm font-medium transition-all ${
                   isActive
                     ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-[var(--shadow-sm)]"
                     : "border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent-ink)]"
@@ -58,7 +58,7 @@ export default function Skills() {
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="card-hover rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2 text-sm font-medium text-[var(--text)] shadow-[var(--shadow-sm)]"
+                    className="chip-hover rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2 text-sm font-medium text-[var(--text)] shadow-[var(--shadow-sm)]"
                   >
                     {skill}
                   </span>
@@ -79,7 +79,7 @@ export default function Skills() {
                 href={cert.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm shadow-[var(--shadow-sm)] transition-all hover:border-[var(--accent)]"
+                className="card-tilt group inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm shadow-[var(--shadow-sm)]"
               >
                 <span className="font-semibold text-[var(--text)]">
                   {cert.name}

@@ -15,7 +15,7 @@ export default function PostCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/journal/${post.slug}`}
-      className="card-hover group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[var(--shadow-sm)]"
+      className="card-tilt group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[var(--shadow-sm)]"
     >
       {post.cover_url && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -34,7 +34,7 @@ export default function PostCard({ post }: { post: Post }) {
             {post.view_count}
           </span>
         </div>
-        <h3 className="mt-2 font-serif text-2xl font-semibold leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent-ink)]">
+        <h3 className="shimmer-hover mt-2 font-serif text-2xl font-semibold leading-snug text-[var(--text)]">
           {post.title}
         </h3>
         {post.excerpt && (

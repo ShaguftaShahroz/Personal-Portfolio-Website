@@ -1,8 +1,12 @@
+import Link from "next/link";
 import { profile } from "@/data/portfolio";
+import AnimatedMesh from "@/components/AnimatedMesh";
+import StaggerText from "@/components/StaggerText";
 import {
   ArrowDownIcon,
   DownloadIcon,
   GithubIcon,
+  InstagramIcon,
   LinkedinIcon,
 } from "./icons";
 
@@ -12,6 +16,7 @@ export default function Hero() {
       id="top"
       className="relative flex min-h-[92vh] items-center overflow-hidden px-6 pt-24"
     >
+      <AnimatedMesh />
       <div className="ambient-glow" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto w-full max-w-5xl">
@@ -21,23 +26,24 @@ export default function Hero() {
         </p>
 
         <h1 className="font-serif text-5xl font-semibold leading-[1.05] tracking-tight text-[var(--text)] sm:text-6xl md:text-7xl">
-          Hi, I&rsquo;m {profile.firstName}.
-          <span className="block text-[var(--text-muted)]">
-            I build backend systems
-            <br className="hidden sm:block" /> that don&rsquo;t break.
+          <StaggerText text={`Hi, I'm ${profile.firstName}.`} />
+          <span className="mt-2 block text-[var(--text-muted)]">
+            <StaggerText text="I build backend systems" />
+            <br className="hidden sm:block" />
+            <StaggerText text="that don't break." />
           </span>
         </h1>
 
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)] sm:text-xl">
+        <p className="reveal is-visible mt-8 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)] sm:text-xl">
           {profile.valueProp} Backend engineer with 3+ years across fintech and
           payments &mdash; from database migrations to passwordless auth at the
           scale of millions.
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-3">
+        <div className="reveal is-visible mt-10 flex flex-wrap items-center gap-3">
           <a
             href="#work"
-            className="group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white shadow-[var(--shadow-md)] transition-all hover:bg-[var(--accent-ink)]"
+            className="btn-spring group inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white shadow-[var(--shadow-md)] hover:bg-[var(--accent-ink)]"
           >
             View my work
             <ArrowDownIcon className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
@@ -45,7 +51,7 @@ export default function Hero() {
 
           <a
             href={profile.resumeUrl}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-6 py-3 text-sm font-semibold text-[var(--text)] transition-all hover:border-[var(--accent)] hover:text-[var(--accent-ink)]"
+            className="btn-spring inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-6 py-3 text-sm font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent-ink)]"
           >
             <DownloadIcon className="h-4 w-4" />
             Resume
@@ -57,7 +63,7 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="rounded-full p-3 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
+              className="btn-spring rounded-full p-3 text-[var(--text-muted)] hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
             >
               <LinkedinIcon className="h-5 w-5" />
             </a>
@@ -66,10 +72,17 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="rounded-full p-3 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
+              className="btn-spring rounded-full p-3 text-[var(--text-muted)] hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
             >
               <GithubIcon className="h-5 w-5" />
             </a>
+            <Link
+              href="/instagram"
+              aria-label="Instagram"
+              className="btn-spring rounded-full p-3 text-[var(--text-muted)] hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
+            >
+              <InstagramIcon className="h-5 w-5" />
+            </Link>
           </div>
         </div>
       </div>

@@ -10,10 +10,10 @@ export default function Projects() {
 
       <div className="grid gap-5 md:grid-cols-2">
         {projects.map((project, i) => (
-          <Reveal key={project.name} delay={(i % 2) * 90}>
-            <article className="card-hover flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-sm)]">
+          <Reveal key={project.name} delay={(i % 2) * 90} className="scroll-in">
+            <article className="card-tilt group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-sm)]">
               <div className="flex items-start justify-between gap-4">
-                <h3 className="font-serif text-2xl font-semibold text-[var(--text)]">
+                <h3 className="shimmer-hover font-serif text-2xl font-semibold text-[var(--text)]">
                   {project.name}
                 </h3>
                 <div className="flex items-center gap-1">
@@ -23,7 +23,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${project.name} on GitHub`}
-                      className="rounded-full p-2 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
+                      className="btn-spring rounded-full p-2 text-[var(--text-muted)] hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
                     >
                       <GithubIcon className="h-5 w-5" />
                     </a>
@@ -34,7 +34,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${project.name} live demo`}
-                      className="rounded-full p-2 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
+                      className="btn-spring rounded-full p-2 text-[var(--text-muted)] hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
                     >
                       <ArrowUpRightIcon className="h-5 w-5" />
                     </a>
@@ -53,7 +53,7 @@ export default function Projects() {
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full bg-[var(--bg-sunken)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]"
+                    className="chip-hover rounded-full bg-[var(--bg-sunken)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]"
                   >
                     {tech}
                   </span>

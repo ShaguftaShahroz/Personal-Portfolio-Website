@@ -253,6 +253,267 @@ body {
   margin: 2.4em 0;
 }
 
+/* Animated mesh background (floating orbs). */
+.mesh-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.mesh-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.mesh-orb-a {
+  width: 28rem;
+  height: 28rem;
+  top: -8rem;
+  right: -6rem;
+  background: radial-gradient(circle, #ffd9b0, transparent 70%);
+  animation: drift-a 18s ease-in-out infinite;
+}
+.mesh-orb-b {
+  width: 22rem;
+  height: 22rem;
+  bottom: -4rem;
+  left: -5rem;
+  background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+  animation: drift-b 22s ease-in-out infinite;
+}
+.mesh-orb-c {
+  width: 16rem;
+  height: 16rem;
+  top: 40%;
+  left: 45%;
+  background: radial-gradient(circle, #ffe8cc, transparent 70%);
+  animation: drift-c 14s ease-in-out infinite;
+}
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-30px, 20px) scale(1.05); }
+  66% { transform: translate(20px, -15px) scale(0.95); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(25px, -30px) scale(1.08); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-20px, 25px); }
+}
+
+/* Sticky header with @starting-style enter (where supported). */
+.site-header {
+  border-bottom: 1px solid transparent;
+  background: transparent;
+}
+.site-header--scrolled {
+  border-bottom-color: var(--border);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+}
+@starting-style {
+  .site-header {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+.site-header {
+  animation: header-enter 0.6s var(--spring) both;
+}
+@keyframes header-enter {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Spring press on buttons — squash on click. */
+.btn-spring {
+  transition: transform 0.25s var(--spring), background-color 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.btn-spring:hover {
+  transform: translateY(-2px);
+}
+.btn-spring:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Staggered word reveal for hero headlines. */
+.stagger-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.5em) rotate(2deg);
+  animation: word-in 0.7s var(--spring) both;
+  animation-delay: calc(0.08s * var(--word-index, 0) + 0.15s);
+}
+@keyframes word-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Scroll-driven reveal — native CSS, no JS (progressive enhancement). */
+@supports (animation-timeline: view()) {
+  .scroll-in {
+    opacity: 0;
+    transform: translateY(32px) scale(0.98);
+    animation: scroll-fade-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+  @keyframes scroll-fade-in {
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/* 3D card tilt on hover — subtle Comeau-style playfulness. */
+.card-tilt {
+  transform-style: preserve-3d;
+  perspective: 900px;
+  transition: transform 0.45s var(--spring), box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+.card-tilt:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(-2deg) scale(1.015);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+/* Nav link hover nudge. */
+.nav-link {
+  display: inline-block;
+  transition: transform 0.3s var(--spring), color 0.2s ease;
+}
+.nav-link:hover {
+  transform: translateY(-1px);
+}
+
+/* Shimmer accent line that grows on section headers. */
+.accent-line {
+  display: inline-block;
+  height: 2px;
+  width: 2rem;
+  background: linear-gradient(90deg, var(--accent), #ffb088);
+  border-radius: 9999px;
+  animation: line-grow 0.8s var(--spring) both;
+}
+@keyframes line-grow {
+  from { width: 0; opacity: 0; }
+  to { width: 2rem; opacity: 1; }
+}
+
+/* Room card icon bounce on hover. */
+.room-icon {
+  transition: transform 0.4s var(--spring);
+}
+.group:hover .room-icon {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+/* Mobile nav drawer — slides down with staggered items. */
+.mobile-drawer {
+  max-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  transition: max-height 0.45s var(--spring), border-color 0.3s ease;
+}
+.mobile-drawer--open {
+  max-height: 24rem;
+  border-bottom-color: var(--border);
+}
+.mobile-drawer-item {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.35s var(--spring), transform 0.35s var(--spring);
+  transition-delay: calc(var(--item-index, 0) * 45ms);
+}
+.mobile-drawer--open .mobile-drawer-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accordion expand with spring easing. */
+.expand-spring {
+  display: grid;
+  transition: grid-template-rows 0.5s var(--spring);
+}
+
+/* Skill / tag chip hover pop. */
+.chip-hover {
+  transition: transform 0.3s var(--spring), background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+.chip-hover:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: var(--accent);
+}
+
+/* Journal drop-cap on first paragraph. */
+.prose-journal > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-serif);
+  font-size: 3.4em;
+  font-weight: 600;
+  line-height: 0.82;
+  color: var(--accent-ink);
+}
+
+/* Subtle top scroll progress bar. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), #ffb088);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll();
+  }
+}
+@keyframes scroll-progress-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Gradient shimmer on hover for card titles. */
+.shimmer-hover {
+  background-image: linear-gradient(
+    120deg,
+    var(--text) 0%,
+    var(--text) 40%,
+    var(--accent-ink) 50%,
+    var(--text) 60%,
+    var(--text) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  transition: background-position 0.6s ease;
+}
+.group:hover .shimmer-hover {
+  color: transparent;
+  background-position: 100% center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -267,7 +528,29 @@ body {
   }
   .pulse-dot::after,
   .ambient-glow::before,
-  .ambient-glow::after {
+  .ambient-glow::after,
+  .mesh-orb,
+  .stagger-word,
+  .site-header {
     animation: none;
+  }
+  .stagger-word {
+    opacity: 1;
+    transform: none;
+  }
+  .scroll-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .scroll-progress,
+  .mobile-drawer-item {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  .mobile-drawer--open {
+    max-height: none;
   }
 }

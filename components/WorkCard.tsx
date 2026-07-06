@@ -8,7 +8,7 @@ export default function WorkCard({ experience }: { experience: Experience }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <article className="card-hover rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-sm)] sm:p-7">
+    <article className="card-tilt rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-sm)] sm:p-7">
       <div className="flex items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -39,7 +39,7 @@ export default function WorkCard({ experience }: { experience: Experience }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:text-[var(--accent)]"
+        className="btn-spring mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:text-[var(--accent)]"
       >
         <PlusIcon
           className={`h-4 w-4 transition-transform duration-300 ${
@@ -50,7 +50,7 @@ export default function WorkCard({ experience }: { experience: Experience }) {
       </button>
 
       <div
-        className="grid transition-all duration-500 ease-out"
+        className="expand-spring"
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
       >
         <div className="overflow-hidden">

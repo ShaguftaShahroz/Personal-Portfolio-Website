@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { profile } from "@/data/portfolio";
 import { getPublishedPosts } from "@/lib/queries";
+import AnimatedMesh from "@/components/AnimatedMesh";
 import PostCard from "@/components/PostCard";
 import Reveal from "@/components/Reveal";
 import SiteNav from "@/components/SiteNav";
+import StaggerText from "@/components/StaggerText";
 import {
   CodeIcon,
   CompassIcon,
@@ -32,6 +34,12 @@ const rooms = [
     Icon: PenIcon,
     blurb: "Essays and notes on code, curiosity, and everything between.",
   },
+  {
+    href: "/instagram",
+    label: "Instagram",
+    Icon: InstagramIcon,
+    blurb: "Reels, quiet moments, and the visual side of my world.",
+  },
 ];
 
 export default async function Home() {
@@ -45,27 +53,29 @@ export default async function Home() {
       <main>
         {/* Masthead */}
         <section className="relative flex min-h-[88vh] items-center overflow-hidden px-6 pt-24">
+          <AnimatedMesh />
           <div className="ambient-glow" aria-hidden="true" />
           <div className="relative z-10 mx-auto w-full max-w-4xl text-center">
             <p className="reveal is-visible mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--accent-ink)]">
+              <span className="accent-line mr-3 align-middle" />
               The personal corner of
             </p>
             <h1 className="font-serif text-6xl font-semibold leading-[1.02] tracking-tight text-[var(--text)] sm:text-7xl md:text-8xl">
-              Shagufta
+              <StaggerText text="Shagufta" />
               <br />
-              Shahroz
+              <StaggerText text="Shahroz" className="text-[var(--text-muted)]" />
             </h1>
-            <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-[var(--text-muted)] sm:text-xl">
+            <p className="reveal is-visible mx-auto mt-8 max-w-xl text-lg leading-relaxed text-[var(--text-muted)] sm:text-xl">
               {profile.personalTagline}
             </p>
 
-            <div className="mt-9 flex items-center justify-center gap-1">
+            <div className="reveal is-visible mt-9 flex items-center justify-center gap-1">
               <a
                 href={profile.socials.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="rounded-full p-3 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
+                className="btn-spring rounded-full p-3 text-[var(--text-muted)] hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
               >
                 <LinkedinIcon className="h-5 w-5" />
               </a>
@@ -74,42 +84,40 @@ export default async function Home() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="rounded-full p-3 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
+                className="btn-spring rounded-full p-3 text-[var(--text-muted)] hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
               >
                 <GithubIcon className="h-5 w-5" />
               </a>
-              <a
-                href={profile.socials.instagram}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                href="/instagram"
                 aria-label="Instagram"
-                className="rounded-full p-3 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
+                className="btn-spring rounded-full p-3 text-[var(--text-muted)] hover:bg-[var(--bg-sunken)] hover:text-[var(--accent-ink)]"
               >
                 <InstagramIcon className="h-5 w-5" />
-              </a>
+              </Link>
             </div>
           </div>
         </section>
 
         {/* Rooms */}
         <section className="mx-auto max-w-5xl px-6 py-16">
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {rooms.map((room, i) => (
-              <Reveal key={room.href} delay={i * 90}>
+              <Reveal key={room.href} delay={i * 70} className="scroll-in">
                 <Link
                   href={room.href}
-                  className="card-hover group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-sm)]"
+                  className="card-tilt group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-7 shadow-[var(--shadow-sm)]"
                 >
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-ink)]">
+                  <span className="room-icon inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-ink)]">
                     <room.Icon className="h-6 w-6" />
                   </span>
-                  <h2 className="mt-5 font-serif text-3xl font-semibold text-[var(--text)]">
+                  <h2 className="mt-5 font-serif text-2xl font-semibold text-[var(--text)]">
                     {room.label}
                   </h2>
-                  <p className="mt-2 flex-1 leading-relaxed text-[var(--text-muted)]">
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[var(--text-muted)]">
                     {room.blurb}
                   </p>
-                  <span className="mt-5 text-sm font-semibold text-[var(--accent-ink)] transition-transform group-hover:translate-x-0.5">
+                  <span className="mt-5 text-sm font-semibold text-[var(--accent-ink)] transition-transform group-hover:translate-x-1">
                     Step inside &rarr;
                   </span>
                 </Link>
@@ -121,10 +129,10 @@ export default async function Home() {
         {/* Latest from the journal */}
         {latestPosts.length > 0 && (
           <section className="mx-auto max-w-5xl px-6 py-16">
-            <Reveal className="mb-10 flex items-end justify-between">
+            <Reveal className="scroll-in mb-10 flex items-end justify-between">
               <div>
                 <span className="mb-3 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-ink)]">
-                  <span className="h-px w-8 bg-[var(--accent)]" />
+                  <span className="accent-line" />
                   Latest writing
                 </span>
                 <h2 className="font-serif text-4xl font-semibold tracking-tight text-[var(--text)]">
@@ -140,7 +148,7 @@ export default async function Home() {
             </Reveal>
             <div className="grid gap-5 md:grid-cols-3">
               {latestPosts.map((post, i) => (
-                <Reveal key={post.id} delay={i * 80}>
+                <Reveal key={post.id} delay={i * 80} className="scroll-in">
                   <PostCard post={post} />
                 </Reveal>
               ))}

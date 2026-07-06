@@ -6,7 +6,7 @@ export default function TravelCard({ entry }: { entry: TravelEntry }) {
   const vertical = isVertical(entry.embed_url);
 
   return (
-    <article className="card-hover flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[var(--shadow-sm)]">
+    <article className="card-tilt flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[var(--shadow-sm)]">
       <div
         className="relative w-full overflow-hidden bg-[var(--bg-sunken)]"
         style={{ aspectRatio: vertical ? "9 / 16" : "16 / 9" }}
