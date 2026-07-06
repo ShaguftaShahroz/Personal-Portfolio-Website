@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { profile } from "@/data/portfolio";
 import ScrollProgress from "@/components/ScrollProgress";
+import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -69,6 +70,7 @@ export default function RootLayout({
       <body>
         <ScrollProgress />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

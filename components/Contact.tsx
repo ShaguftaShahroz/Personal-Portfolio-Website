@@ -4,8 +4,6 @@ import { GithubIcon, InstagramIcon, LinkedinIcon, MailIcon } from "./icons";
 import Reveal from "./Reveal";
 
 export default function Contact() {
-  const year = new Date().getFullYear();
-
   return (
     <footer
       id="contact"
@@ -63,11 +61,6 @@ export default function Contact() {
             </Link>
           </div>
         </Reveal>
-
-        <p className="mt-20 text-sm text-[var(--text-subtle)]">
-          &copy; {year} {profile.name} &middot; Built with curiosity, Next.js
-          &amp; a warm cup of chai.
-        </p>
       </div>
     </footer>
   );
